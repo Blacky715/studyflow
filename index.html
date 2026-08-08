@@ -67,6 +67,7 @@ button {
     min-height: 100vh;
 }
 
+
 /* =========================
    SIDEBAR
 ========================= */
@@ -125,8 +126,9 @@ button {
     color: var(--primary);
 }
 
+
 /* =========================
-   MADE BY
+   MADE BY YUVI
 ========================= */
 
 .sidebar-bottom {
@@ -145,6 +147,26 @@ button {
     letter-spacing: .2px;
 }
 
+.made-symbol {
+    color: var(--primary);
+    font-size: 15px;
+    margin-right: 4px;
+    display: inline-block;
+    animation: symbolFloat 2s ease-in-out infinite;
+}
+
+@keyframes symbolFloat {
+
+    0%, 100% {
+        transform: translateY(0) rotate(0deg);
+    }
+
+    50% {
+        transform: translateY(-2px) rotate(12deg);
+    }
+
+}
+
 .sidebar-bottom button {
     width: 100%;
     padding: 12px;
@@ -157,6 +179,7 @@ button {
 .sidebar-bottom button:hover {
     transform: translateY(-2px);
 }
+
 
 /* =========================
    MAIN
@@ -210,6 +233,7 @@ button {
     color: var(--muted);
 }
 
+
 /* =========================
    PAGES
 ========================= */
@@ -221,6 +245,7 @@ button {
 .page.active {
     display: block;
 }
+
 
 /* =========================
    STATS
@@ -265,6 +290,7 @@ button {
     margin-top: 16px;
 }
 
+
 /* =========================
    CARDS
 ========================= */
@@ -300,6 +326,7 @@ button {
     font-weight: 700;
     font-size: 13px;
 }
+
 
 /* =========================
    TASKS
@@ -382,6 +409,7 @@ button {
     font-size: 14px;
 }
 
+
 /* =========================
    TIMER
 ========================= */
@@ -461,6 +489,7 @@ button {
     transform: translateY(-2px);
 }
 
+
 /* =========================
    TIMER SETTINGS
 ========================= */
@@ -515,6 +544,7 @@ button {
     text-align: center;
 }
 
+
 /* =========================
    FORMS
 ========================= */
@@ -538,6 +568,7 @@ button {
 .input:focus {
     border-color: var(--primary);
 }
+
 
 /* =========================
    NOTES
@@ -581,6 +612,7 @@ button {
     font-size: 18px;
 }
 
+
 /* =========================
    PROGRESS
 ========================= */
@@ -611,6 +643,7 @@ button {
     width: 0%;
     transition: .4s;
 }
+
 
 /* =========================
    MODAL
@@ -654,6 +687,7 @@ button {
     gap: 8px;
 }
 
+
 /* =========================
    TOAST
 ========================= */
@@ -678,6 +712,7 @@ button {
     opacity: 1;
     transform: translateY(0);
 }
+
 
 /* =========================
    MOBILE
@@ -718,6 +753,7 @@ button {
     }
 }
 
+
 @media(max-width: 520px) {
 
     .main {
@@ -753,22 +789,33 @@ button {
     .custom-time input {
         width: 120px;
     }
+
 }
 </style>
 </head>
+
 
 <body>
 
 <div class="app">
 
-<!-- SIDEBAR -->
+
+<!-- =========================
+     SIDEBAR
+========================= -->
 
 <aside class="sidebar" id="sidebar">
 
     <div class="logo">
-        <div class="logo-icon">✦</div>
+
+        <div class="logo-icon">
+            ✦
+        </div>
+
         StudyFlow
+
     </div>
+
 
     <nav class="nav">
 
@@ -779,30 +826,47 @@ button {
             ⌂ &nbsp; Dashboard
         </button>
 
-        <button onclick="showPage('tasks', this)">
+
+        <button
+            onclick="showPage('tasks', this)"
+        >
             ✓ &nbsp; Tasks
         </button>
 
-        <button onclick="showPage('focus', this)">
+
+        <button
+            onclick="showPage('focus', this)"
+        >
             ◷ &nbsp; Focus
         </button>
 
-        <button onclick="showPage('notes', this)">
+
+        <button
+            onclick="showPage('notes', this)"
+        >
             ▤ &nbsp; Notes
         </button>
 
     </nav>
 
+
     <div class="sidebar-bottom">
 
-        <!-- ADDED BY YUVI -->
-
         <div class="made-by">
+
+            <span class="made-symbol">
+                ✦
+            </span>
+
             Made by Yuvi
+
         </div>
 
+
         <button onclick="toggleTheme()">
+
             ☾ &nbsp; Toggle theme
+
         </button>
 
     </div>
@@ -810,9 +874,12 @@ button {
 </aside>
 
 
-<!-- MAIN -->
+<!-- =========================
+     MAIN
+========================= -->
 
 <main class="main">
+
 
 <header class="topbar">
 
@@ -825,13 +892,16 @@ button {
             ☰
         </button>
 
+
         <h1 id="greeting">
             Good morning 👋
         </h1>
 
+
         <p id="dateText"></p>
 
     </div>
+
 
     <div class="topbar-right">
 
@@ -848,46 +918,84 @@ button {
 </header>
 
 
-<!-- DASHBOARD -->
+<!-- =========================
+     DASHBOARD
+========================= -->
 
-<section class="page active" id="dashboard">
+<section
+    class="page active"
+    id="dashboard"
+>
 
     <div class="stats">
 
+
         <div class="stat-card">
 
             <div class="stat-top">
-                <span>Total Tasks</span>
-                <div class="stat-icon">✓</div>
+
+                <span>
+                    Total Tasks
+                </span>
+
+                <div class="stat-icon">
+                    ✓
+                </div>
+
             </div>
 
-            <div class="stat-value" id="totalTasks">
+            <div
+                class="stat-value"
+                id="totalTasks"
+            >
                 0
             </div>
 
         </div>
 
+
         <div class="stat-card">
 
             <div class="stat-top">
-                <span>Completed</span>
-                <div class="stat-icon">★</div>
+
+                <span>
+                    Completed
+                </span>
+
+                <div class="stat-icon">
+                    ★
+                </div>
+
             </div>
 
-            <div class="stat-value" id="completedTasks">
+            <div
+                class="stat-value"
+                id="completedTasks"
+            >
                 0
             </div>
 
         </div>
 
+
         <div class="stat-card">
 
             <div class="stat-top">
-                <span>Focus Sessions</span>
-                <div class="stat-icon">◷</div>
+
+                <span>
+                    Focus Sessions
+                </span>
+
+                <div class="stat-icon">
+                    ◷
+                </div>
+
             </div>
 
-            <div class="stat-value" id="focusSessions">
+            <div
+                class="stat-value"
+                id="focusSessions"
+            >
                 0
             </div>
 
@@ -898,11 +1006,14 @@ button {
 
     <div class="grid">
 
+
         <div class="card">
 
             <div class="card-header">
 
-                <h2>Today's Tasks</h2>
+                <h2>
+                    Today's Tasks
+                </h2>
 
                 <button
                     class="link-btn"
@@ -912,6 +1023,7 @@ button {
                 </button>
 
             </div>
+
 
             <div
                 id="dashboardTasks"
@@ -925,7 +1037,9 @@ button {
 
             <div class="card-header">
 
-                <h2>Focus Timer</h2>
+                <h2>
+                    Focus Timer
+                </h2>
 
                 <button
                     class="link-btn"
@@ -936,19 +1050,24 @@ button {
 
             </div>
 
+
             <div class="timer">
+
 
                 <div
                     class="timer-circle"
                     id="timerCircle"
                 >
+
                     <div
                         class="timer-time"
                         id="timer"
                     >
                         25:00
                     </div>
+
                 </div>
+
 
                 <div
                     class="timer-mode"
@@ -956,6 +1075,7 @@ button {
                 >
                     Ready to focus
                 </div>
+
 
                 <div class="timer-controls">
 
@@ -966,6 +1086,7 @@ button {
                     >
                         Start
                     </button>
+
 
                     <button
                         class="secondary-btn"
@@ -989,8 +1110,13 @@ button {
     >
 
         <div class="card-header">
-            <h2>Today's Progress</h2>
+
+            <h2>
+                Today's Progress
+            </h2>
+
         </div>
+
 
         <div class="progress-box">
 
@@ -1005,6 +1131,7 @@ button {
                 </span>
 
             </div>
+
 
             <div class="progress-bar">
 
@@ -1022,15 +1149,25 @@ button {
 </section>
 
 
-<!-- TASKS -->
+<!-- =========================
+     TASKS
+========================= -->
 
-<section class="page" id="tasks">
+<section
+    class="page"
+    id="tasks"
+>
 
     <div class="card">
 
         <div class="card-header">
-            <h2>My Tasks</h2>
+
+            <h2>
+                My Tasks
+            </h2>
+
         </div>
+
 
         <div class="add-task">
 
@@ -1041,6 +1178,7 @@ button {
                 onkeydown="if(event.key==='Enter') addTask()"
             >
 
+
             <button
                 class="primary-btn"
                 onclick="addTask()"
@@ -1049,6 +1187,7 @@ button {
             </button>
 
         </div>
+
 
         <div
             id="allTasks"
@@ -1060,15 +1199,23 @@ button {
 </section>
 
 
-<!-- FOCUS -->
+<!-- =========================
+     FOCUS
+========================= -->
 
-<section class="page" id="focus">
+<section
+    class="page"
+    id="focus"
+>
 
     <div class="card timer">
 
+
         <div class="card-header">
 
-            <h2>Focus Timer</h2>
+            <h2>
+                Focus Timer
+            </h2>
 
         </div>
 
@@ -1106,6 +1253,7 @@ button {
                 Start Focus
             </button>
 
+
             <button
                 class="secondary-btn"
                 onclick="resetTimer()"
@@ -1118,12 +1266,16 @@ button {
 
         <div class="timer-settings">
 
+
             <div class="timer-settings-title">
+
                 Choose your focus duration
+
             </div>
 
 
             <div class="presets">
+
 
                 <button
                     class="preset"
@@ -1133,6 +1285,7 @@ button {
                     5 min
                 </button>
 
+
                 <button
                     class="preset"
                     data-minutes="15"
@@ -1140,6 +1293,7 @@ button {
                 >
                     15 min
                 </button>
+
 
                 <button
                     class="preset"
@@ -1149,6 +1303,7 @@ button {
                     25 min
                 </button>
 
+
                 <button
                     class="preset"
                     data-minutes="45"
@@ -1157,6 +1312,7 @@ button {
                     45 min
                 </button>
 
+
                 <button
                     class="preset"
                     data-minutes="60"
@@ -1164,6 +1320,7 @@ button {
                 >
                     60 min
                 </button>
+
 
                 <button
                     class="preset"
@@ -1187,6 +1344,7 @@ button {
                     placeholder="Minutes"
                     onkeydown="if(event.key==='Enter') applyCustomTime()"
                 >
+
 
                 <button
                     class="primary-btn"
@@ -1227,15 +1385,24 @@ button {
 </section>
 
 
-<!-- NOTES -->
+<!-- =========================
+     NOTES
+========================= -->
 
-<section class="page" id="notes">
+<section
+    class="page"
+    id="notes"
+>
 
     <div class="card">
 
+
         <div class="card-header">
 
-            <h2>Quick Notes</h2>
+            <h2>
+                Quick Notes
+            </h2>
+
 
             <button
                 class="primary-btn"
@@ -1246,6 +1413,7 @@ button {
 
         </div>
 
+
         <div
             class="notes-grid"
             id="notesGrid"
@@ -1255,12 +1423,15 @@ button {
 
 </section>
 
+
 </main>
 
 </div>
 
 
-<!-- NOTE MODAL -->
+<!-- =========================
+     NOTE MODAL
+========================= -->
 
 <div
     class="modal-bg"
@@ -1269,7 +1440,10 @@ button {
 
     <div class="modal">
 
-        <h2>Create a note</h2>
+        <h2>
+            Create a note
+        </h2>
+
 
         <input
             class="input"
@@ -1277,13 +1451,16 @@ button {
             placeholder="Note title"
         >
 
+
         <textarea
             class="input"
             id="noteContent"
             placeholder="Write your note..."
         ></textarea>
 
+
         <div class="modal-actions">
+
 
             <button
                 class="secondary-btn"
@@ -1291,6 +1468,7 @@ button {
             >
                 Cancel
             </button>
+
 
             <button
                 class="primary-btn"
@@ -1306,7 +1484,9 @@ button {
 </div>
 
 
-<!-- TOAST -->
+<!-- =========================
+     TOAST
+========================= -->
 
 <div
     class="toast"
@@ -1322,22 +1502,30 @@ button {
 
 let tasks =
     JSON.parse(
-        localStorage.getItem("studyflow_tasks")
+        localStorage.getItem(
+            "studyflow_tasks"
+        )
     ) || [];
+
 
 let notes =
     JSON.parse(
-        localStorage.getItem("studyflow_notes")
+        localStorage.getItem(
+            "studyflow_notes"
+        )
     ) || [];
+
 
 let sessions =
     Number(
-        localStorage.getItem("studyflow_sessions")
+        localStorage.getItem(
+            "studyflow_sessions"
+        )
     ) || 0;
 
 
 /* =========================
-   TIMER
+   TIMER VARIABLES
 ========================= */
 
 let selectedMinutes =
@@ -1347,11 +1535,14 @@ let selectedMinutes =
         )
     ) || 25;
 
+
 let timeLeft =
     selectedMinutes * 60;
 
+
 let totalSeconds =
     selectedMinutes * 60;
+
 
 let timerInterval = null;
 
@@ -1359,7 +1550,7 @@ let timerRunning = false;
 
 
 /* =========================
-   SAVE
+   SAVE DATA
 ========================= */
 
 function saveData() {
@@ -1369,15 +1560,18 @@ function saveData() {
         JSON.stringify(tasks)
     );
 
+
     localStorage.setItem(
         "studyflow_notes",
         JSON.stringify(notes)
     );
 
+
     localStorage.setItem(
         "studyflow_sessions",
         sessions
     );
+
 
     localStorage.setItem(
         "studyflow_timer_minutes",
@@ -1393,22 +1587,31 @@ function saveData() {
 function showToast(message) {
 
     const toast =
-        document.getElementById("toast");
+        document.getElementById(
+            "toast"
+        );
+
 
     toast.textContent = message;
 
-    toast.classList.add("show");
+
+    toast.classList.add(
+        "show"
+    );
+
 
     setTimeout(() => {
 
-        toast.classList.remove("show");
+        toast.classList.remove(
+            "show"
+        );
 
     }, 2200);
 }
 
 
 /* =========================
-   DATE
+   DATE + GREETING
 ========================= */
 
 function updateDate() {
@@ -1417,19 +1620,30 @@ function updateDate() {
 
     const hour = now.getHours();
 
-    let greeting = "Good morning 👋";
+    let greeting =
+        "Good morning 👋";
+
 
     if (hour >= 12 && hour < 18) {
-        greeting = "Good afternoon 👋";
+
+        greeting =
+            "Good afternoon 👋";
+
     }
 
+
     if (hour >= 18) {
-        greeting = "Good evening 👋";
+
+        greeting =
+            "Good evening 👋";
+
     }
+
 
     document.getElementById(
         "greeting"
     ).textContent = greeting;
+
 
     document.getElementById(
         "dateText"
@@ -1445,6 +1659,7 @@ function updateDate() {
         );
 }
 
+
 updateDate();
 
 
@@ -1452,28 +1667,47 @@ updateDate();
    NAVIGATION
 ========================= */
 
-function showPage(page, button) {
+function showPage(
+    page,
+    button
+) {
 
     document
         .querySelectorAll(".page")
         .forEach(p => {
-            p.classList.remove("active");
+
+            p.classList.remove(
+                "active"
+            );
+
         });
+
 
     document
         .getElementById(page)
         .classList.add("active");
 
+
     if (button) {
 
         document
-            .querySelectorAll(".nav button")
+            .querySelectorAll(
+                ".nav button"
+            )
             .forEach(b => {
-                b.classList.remove("active");
+
+                b.classList.remove(
+                    "active"
+                );
+
             });
 
-        button.classList.add("active");
+
+        button.classList.add(
+            "active"
+        );
     }
+
 
     document
         .getElementById("sidebar")
@@ -1495,11 +1729,16 @@ function toggleSidebar() {
 
 function toggleTheme() {
 
-    document.body.classList.toggle("dark");
+    document.body.classList.toggle(
+        "dark"
+    );
+
 
     localStorage.setItem(
         "studyflow_theme",
-        document.body.classList.contains("dark")
+        document.body.classList.contains(
+            "dark"
+        )
             ? "dark"
             : "light"
     );
@@ -1512,7 +1751,10 @@ if (
     ) === "dark"
 ) {
 
-    document.body.classList.add("dark");
+    document.body.classList.add(
+        "dark"
+    );
+
 }
 
 
@@ -1523,10 +1765,14 @@ if (
 function addTask() {
 
     const input =
-        document.getElementById("taskInput");
+        document.getElementById(
+            "taskInput"
+        );
+
 
     const text =
         input.value.trim();
+
 
     if (!text) {
 
@@ -1536,6 +1782,7 @@ function addTask() {
 
         return;
     }
+
 
     tasks.unshift({
 
@@ -1550,11 +1797,14 @@ function addTask() {
 
     });
 
+
     input.value = "";
+
 
     saveData();
 
     renderTasks();
+
 
     showToast(
         "Task added ✓"
@@ -1569,21 +1819,27 @@ function toggleTask(id) {
             t => t.id === id
         );
 
+
     if (!task) return;
+
 
     task.completed =
         !task.completed;
 
+
     saveData();
 
     renderTasks();
+
 
     if (task.completed) {
 
         showToast(
             "Great job! Task completed 🎉"
         );
+
     }
+
 }
 
 
@@ -1594,9 +1850,11 @@ function deleteTask(id) {
             t => t.id !== id
         );
 
+
     saveData();
 
     renderTasks();
+
 
     showToast(
         "Task deleted"
@@ -1607,26 +1865,45 @@ function deleteTask(id) {
 function taskHTML(task) {
 
     return `
-        <div class="task ${task.completed ? "completed" : ""}">
+
+        <div
+            class="task
+            ${task.completed ? "completed" : ""}"
+        >
 
             <div
                 class="checkbox"
                 onclick="toggleTask(${task.id})"
             >
-                ${task.completed ? "✓" : ""}
+                ${
+                    task.completed
+                        ? "✓"
+                        : ""
+                }
             </div>
+
 
             <div class="task-info">
 
                 <div class="task-name">
-                    ${escapeHTML(task.text)}
+
+                    ${escapeHTML(
+                        task.text
+                    )}
+
                 </div>
 
+
                 <div class="task-meta">
-                    ${new Date(task.created).toLocaleDateString()}
+
+                    ${new Date(
+                        task.created
+                    ).toLocaleDateString()}
+
                 </div>
 
             </div>
+
 
             <button
                 class="delete-task"
@@ -1636,6 +1913,7 @@ function taskHTML(task) {
             </button>
 
         </div>
+
     `;
 }
 
@@ -1643,37 +1921,57 @@ function taskHTML(task) {
 function renderTasks() {
 
     const all =
-        document.getElementById("allTasks");
+        document.getElementById(
+            "allTasks"
+        );
+
 
     const dashboard =
-        document.getElementById("dashboardTasks");
+        document.getElementById(
+            "dashboardTasks"
+        );
+
 
     if (tasks.length === 0) {
 
         all.innerHTML = `
+
             <div class="empty">
+
                 No tasks yet.
                 Add your first task above.
+
             </div>
+
         `;
 
+
         dashboard.innerHTML = `
+
             <div class="empty">
+
                 You're all caught up! 🎉
+
             </div>
+
         `;
 
     } else {
 
         all.innerHTML =
-            tasks.map(taskHTML).join("");
+            tasks
+                .map(taskHTML)
+                .join("");
+
 
         dashboard.innerHTML =
             tasks
                 .slice(0, 5)
                 .map(taskHTML)
                 .join("");
+
     }
+
 
     updateStats();
 }
@@ -1688,34 +1986,46 @@ function updateStats() {
     const total =
         tasks.length;
 
+
     const completed =
         tasks.filter(
             t => t.completed
         ).length;
 
+
     const percentage =
         total === 0
             ? 0
             : Math.round(
-                (completed / total) * 100
+                (
+                    completed /
+                    total
+                ) * 100
             );
+
 
     document.getElementById(
         "totalTasks"
     ).textContent = total;
 
+
     document.getElementById(
         "completedTasks"
-    ).textContent = completed;
+    ).textContent =
+        completed;
+
 
     document.getElementById(
         "focusSessions"
-    ).textContent = sessions;
+    ).textContent =
+        sessions;
+
 
     document.getElementById(
         "progressText"
     ).textContent =
         percentage + "%";
+
 
     document.getElementById(
         "progressFill"
@@ -1730,7 +2040,9 @@ function updateStats() {
 
 function setDuration(minutes) {
 
-    minutes = Number(minutes);
+    minutes =
+        Number(minutes);
+
 
     if (
         !Number.isFinite(minutes) ||
@@ -1745,53 +2057,73 @@ function setDuration(minutes) {
         return;
     }
 
-    clearInterval(timerInterval);
+
+    clearInterval(
+        timerInterval
+    );
+
 
     timerRunning = false;
 
-    selectedMinutes = minutes;
+
+    selectedMinutes =
+        minutes;
+
 
     totalSeconds =
         selectedMinutes * 60;
 
+
     timeLeft =
         totalSeconds;
+
 
     localStorage.setItem(
         "studyflow_timer_minutes",
         selectedMinutes
     );
 
+
     document.getElementById(
         "startBtn"
-    ).textContent = "Start";
+    ).textContent =
+        "Start";
+
 
     document.getElementById(
         "focusStartBtn"
-    ).textContent = "Start Focus";
+    ).textContent =
+        "Start Focus";
+
 
     document
         .querySelectorAll(".preset")
         .forEach(button => {
 
             button.classList.toggle(
+
                 "selected",
+
                 Number(
                     button.dataset.minutes
                 ) === selectedMinutes
+
             );
 
         });
 
+
     document.getElementById(
         "customMinutes"
     ).value = "";
+
 
     updateTimerDisplay();
 
     updateTimerMode();
 
     saveData();
+
 
     showToast(
         `${minutes} minute timer selected ⏱️`
@@ -1800,7 +2132,7 @@ function setDuration(minutes) {
 
 
 /* =========================
-   CUSTOM TIME
+   CUSTOM TIMER
 ========================= */
 
 function applyCustomTime() {
@@ -1810,8 +2142,10 @@ function applyCustomTime() {
             "customMinutes"
         );
 
+
     const minutes =
         Number(input.value);
+
 
     if (
         !Number.isFinite(minutes) ||
@@ -1825,6 +2159,7 @@ function applyCustomTime() {
 
         return;
     }
+
 
     setDuration(
         Math.floor(minutes)
@@ -1845,24 +2180,35 @@ function updateTimerDisplay() {
         .toString()
         .padStart(2, "0");
 
+
     const seconds =
-        (timeLeft % 60)
+        (
+            timeLeft % 60
+        )
         .toString()
         .padStart(2, "0");
+
 
     const display =
         `${minutes}:${seconds}`;
 
+
     document.getElementById(
         "timer"
-    ).textContent = display;
+    ).textContent =
+        display;
+
 
     document.getElementById(
         "focusTimer"
-    ).textContent = display;
+    ).textContent =
+        display;
+
 
     const elapsed =
-        totalSeconds - timeLeft;
+        totalSeconds -
+        timeLeft;
+
 
     const progress =
         totalSeconds === 0
@@ -1872,20 +2218,28 @@ function updateTimerDisplay() {
                 totalSeconds
             ) * 360;
 
+
     document.getElementById(
         "timerCircle"
     ).style.background =
+
         `conic-gradient(
-            var(--primary) ${progress}deg,
-            var(--border) ${progress}deg
+            var(--primary)
+            ${progress}deg,
+            var(--border)
+            ${progress}deg
         )`;
+
 
     document.getElementById(
         "focusCircle"
     ).style.background =
+
         `conic-gradient(
-            var(--primary) ${progress}deg,
-            var(--border) ${progress}deg
+            var(--primary)
+            ${progress}deg,
+            var(--border)
+            ${progress}deg
         )`;
 }
 
@@ -1899,12 +2253,14 @@ function updateTimerMode() {
     const text =
         `${selectedMinutes} minute focus session`;
 
+
     document.getElementById(
         "timerMode"
     ).textContent =
         timerRunning
             ? "Focus in progress 🔥"
             : text;
+
 
     document.getElementById(
         "focusTimerMode"
@@ -1916,7 +2272,7 @@ function updateTimerMode() {
 
 
 /* =========================
-   START TIMER
+   START / PAUSE TIMER
 ========================= */
 
 function startTimer() {
@@ -1927,52 +2283,71 @@ function startTimer() {
             timerInterval
         );
 
+
         timerRunning = false;
+
 
         document.getElementById(
             "startBtn"
-        ).textContent = "Resume";
+        ).textContent =
+            "Resume";
+
 
         document.getElementById(
             "focusStartBtn"
-        ).textContent = "Resume";
+        ).textContent =
+            "Resume";
+
 
         updateTimerMode();
+
 
         showToast(
             "Timer paused"
         );
 
+
         return;
     }
+
 
     if (timeLeft <= 0) {
 
         timeLeft =
             selectedMinutes * 60;
 
+
         totalSeconds =
             selectedMinutes * 60;
     }
 
+
     timerRunning = true;
+
 
     document.getElementById(
         "startBtn"
-    ).textContent = "Pause";
+    ).textContent =
+        "Pause";
+
 
     document.getElementById(
         "focusStartBtn"
-    ).textContent = "Pause";
+    ).textContent =
+        "Pause";
+
 
     updateTimerMode();
+
 
     timerInterval =
         setInterval(() => {
 
             timeLeft--;
 
+
             updateTimerDisplay();
+
 
             if (timeLeft <= 0) {
 
@@ -1980,39 +2355,53 @@ function startTimer() {
                     timerInterval
                 );
 
+
                 timerRunning = false;
+
 
                 sessions++;
 
+
                 saveData();
 
+
                 updateStats();
+
 
                 timeLeft =
                     selectedMinutes * 60;
 
+
                 totalSeconds =
                     selectedMinutes * 60;
 
+
                 document.getElementById(
                     "startBtn"
-                ).textContent = "Start";
+                ).textContent =
+                    "Start";
+
 
                 document.getElementById(
                     "focusStartBtn"
-                ).textContent = "Start Focus";
+                ).textContent =
+                    "Start Focus";
+
 
                 updateTimerDisplay();
 
                 updateTimerMode();
 
+
                 showToast(
                     "Focus session complete! 🎉"
                 );
 
+
                 if (
                     "Notification" in window &&
-                    Notification.permission === "granted"
+                    Notification.permission ===
+                    "granted"
                 ) {
 
                     new Notification(
@@ -2022,7 +2411,9 @@ function startTimer() {
                                 "Your focus session is complete! 🎉"
                         }
                     );
+
                 }
+
             }
 
         }, 1000);
@@ -2039,25 +2430,34 @@ function resetTimer() {
         timerInterval
     );
 
+
     timerRunning = false;
+
 
     totalSeconds =
         selectedMinutes * 60;
 
+
     timeLeft =
         totalSeconds;
 
+
     document.getElementById(
         "startBtn"
-    ).textContent = "Start";
+    ).textContent =
+        "Start";
+
 
     document.getElementById(
         "focusStartBtn"
-    ).textContent = "Start Focus";
+    ).textContent =
+        "Start Focus";
+
 
     updateTimerDisplay();
 
     updateTimerMode();
+
 
     showToast(
         "Timer reset"
@@ -2075,6 +2475,7 @@ function openNoteModal() {
         .getElementById("modal")
         .classList.add("show");
 
+
     document
         .getElementById("noteTitle")
         .focus();
@@ -2085,15 +2486,19 @@ function closeNoteModal() {
 
     document
         .getElementById("modal")
-        .classList.remove("show");
+        .classList.remove(
+            "show"
+        );
 
-    document
-        .getElementById("noteTitle")
-        .value = "";
 
-    document
-        .getElementById("noteContent")
-        .value = "";
+    document.getElementById(
+        "noteTitle"
+    ).value = "";
+
+
+    document.getElementById(
+        "noteContent"
+    ).value = "";
 }
 
 
@@ -2101,15 +2506,21 @@ function saveNote() {
 
     const title =
         document
-            .getElementById("noteTitle")
+            .getElementById(
+                "noteTitle"
+            )
             .value
             .trim();
 
+
     const content =
         document
-            .getElementById("noteContent")
+            .getElementById(
+                "noteContent"
+            )
             .value
             .trim();
+
 
     if (!title || !content) {
 
@@ -2119,6 +2530,7 @@ function saveNote() {
 
         return;
     }
+
 
     notes.unshift({
 
@@ -2130,11 +2542,13 @@ function saveNote() {
 
     });
 
+
     saveData();
 
     renderNotes();
 
     closeNoteModal();
+
 
     showToast(
         "Note saved ✓"
@@ -2149,9 +2563,11 @@ function deleteNote(id) {
             n => n.id !== id
         );
 
+
     saveData();
 
     renderNotes();
+
 
     showToast(
         "Note deleted"
@@ -2166,59 +2582,89 @@ function renderNotes() {
             "notesGrid"
         );
 
+
     if (notes.length === 0) {
 
         grid.innerHTML = `
+
             <div
                 class="empty"
                 style="grid-column:1/-1"
             >
+
                 No notes yet.
                 Create one to get started.
+
             </div>
+
         `;
+
 
         return;
     }
 
+
     grid.innerHTML =
-        notes.map(note => `
+        notes
+            .map(note => `
 
-            <div class="note">
+                <div class="note">
 
-                <button
-                    class="note-delete"
-                    onclick="deleteNote(${note.id})"
-                >
-                    ×
-                </button>
+                    <button
+                        class="note-delete"
+                        onclick="deleteNote(${note.id})"
+                    >
+                        ×
+                    </button>
 
-                <h3>
-                    ${escapeHTML(note.title)}
-                </h3>
 
-                <p>
-                    ${escapeHTML(note.content)}
-                </p>
+                    <h3>
+                        ${escapeHTML(
+                            note.title
+                        )}
+                    </h3>
 
-            </div>
 
-        `).join("");
+                    <p>
+                        ${escapeHTML(
+                            note.content
+                        )}
+                    </p>
+
+                </div>
+
+            `)
+            .join("");
 }
 
 
 /* =========================
-   ESCAPE HTML
+   SECURITY
 ========================= */
 
 function escapeHTML(text) {
 
     return text
-        .replaceAll("&", "&amp;")
-        .replaceAll("<", "&lt;")
-        .replaceAll(">", "&gt;")
-        .replaceAll('"', "&quot;")
-        .replaceAll("'", "&#039;");
+        .replaceAll(
+            "&",
+            "&amp;"
+        )
+        .replaceAll(
+            "<",
+            "&lt;"
+        )
+        .replaceAll(
+            ">",
+            "&gt;"
+        )
+        .replaceAll(
+            '"',
+            "&quot;"
+        )
+        .replaceAll(
+            "'",
+            "&#039;"
+        );
 }
 
 
@@ -2234,26 +2680,34 @@ function initializeTimer() {
     ) {
 
         selectedMinutes = 25;
+
     }
+
 
     totalSeconds =
         selectedMinutes * 60;
 
+
     timeLeft =
         totalSeconds;
+
 
     document
         .querySelectorAll(".preset")
         .forEach(button => {
 
             button.classList.toggle(
+
                 "selected",
+
                 Number(
                     button.dataset.minutes
                 ) === selectedMinutes
+
             );
 
         });
+
 
     updateTimerDisplay();
 
