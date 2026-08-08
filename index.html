@@ -1,0 +1,2481 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#6c63ff">
+
+<title>StudyFlow — Student Productivity</title>
+
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap');
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+:root {
+    --primary: #6c63ff;
+    --primary-light: #eeeefe;
+    --bg: #f6f7fb;
+    --card: #ffffff;
+    --text: #171827;
+    --muted: #777b8c;
+    --border: #e8e9f0;
+    --success: #20b486;
+    --danger: #ef5350;
+    --warning: #f59f00;
+    --shadow: 0 10px 35px rgba(31, 35, 70, .07);
+}
+
+body.dark {
+    --bg: #11121a;
+    --card: #191b26;
+    --text: #f5f5fa;
+    --muted: #a2a4b3;
+    --border: #292b38;
+    --primary-light: #29274b;
+    --shadow: 0 10px 35px rgba(0,0,0,.25);
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    font-family: 'Inter', sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    min-height: 100vh;
+    transition: background .25s, color .25s;
+}
+
+button,
+input,
+textarea {
+    font: inherit;
+}
+
+button {
+    cursor: pointer;
+    border: 0;
+}
+
+.app {
+    display: flex;
+    min-height: 100vh;
+}
+
+/* =========================
+   SIDEBAR
+========================= */
+
+.sidebar {
+    width: 245px;
+    background: var(--card);
+    border-right: 1px solid var(--border);
+    padding: 25px 16px;
+    position: fixed;
+    left: 0;
+    top: 0;
+    bottom: 0;
+    z-index: 20;
+}
+
+.logo {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    font-size: 21px;
+    font-weight: 800;
+    margin: 0 10px 40px;
+}
+
+.logo-icon {
+    width: 38px;
+    height: 38px;
+    display: grid;
+    place-items: center;
+    border-radius: 12px;
+    background: var(--primary);
+    color: white;
+    box-shadow: 0 7px 20px rgba(108,99,255,.3);
+}
+
+.nav {
+    display: flex;
+    flex-direction: column;
+    gap: 7px;
+}
+
+.nav button {
+    background: transparent;
+    color: var(--muted);
+    text-align: left;
+    padding: 13px 14px;
+    border-radius: 12px;
+    transition: .2s;
+    font-weight: 600;
+}
+
+.nav button:hover,
+.nav button.active {
+    background: var(--primary-light);
+    color: var(--primary);
+}
+
+.sidebar-bottom {
+    position: absolute;
+    left: 16px;
+    right: 16px;
+    bottom: 25px;
+}
+
+.sidebar-bottom button {
+    width: 100%;
+    padding: 12px;
+    border-radius: 12px;
+    background: var(--bg);
+    color: var(--text);
+}
+
+/* =========================
+   MAIN
+========================= */
+
+.main {
+    margin-left: 245px;
+    width: calc(100% - 245px);
+    padding: 28px 35px;
+    max-width: 1500px;
+}
+
+.topbar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 28px;
+}
+
+.mobile-menu {
+    display: none;
+}
+
+.topbar-right {
+    display: flex;
+    gap: 10px;
+    align-items: center;
+}
+
+.icon-btn {
+    width: 42px;
+    height: 42px;
+    border-radius: 12px;
+    background: var(--card);
+    color: var(--text);
+    border: 1px solid var(--border);
+    transition: .2s;
+}
+
+.icon-btn:hover {
+    transform: translateY(-2px);
+    border-color: var(--primary);
+}
+
+.greeting h1 {
+    font-size: 28px;
+    margin-bottom: 6px;
+}
+
+.greeting p {
+    color: var(--muted);
+}
+
+/* =========================
+   PAGES
+========================= */
+
+.page {
+    display: none;
+}
+
+.page.active {
+    display: block;
+}
+
+/* =========================
+   STATS
+========================= */
+
+.stats {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 18px;
+    margin-bottom: 20px;
+}
+
+.stat-card {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 18px;
+    padding: 20px;
+    box-shadow: var(--shadow);
+}
+
+.stat-top {
+    display: flex;
+    justify-content: space-between;
+    color: var(--muted);
+    font-size: 13px;
+    font-weight: 600;
+}
+
+.stat-icon {
+    width: 38px;
+    height: 38px;
+    display: grid;
+    place-items: center;
+    background: var(--primary-light);
+    color: var(--primary);
+    border-radius: 11px;
+}
+
+.stat-value {
+    font-size: 28px;
+    font-weight: 800;
+    margin-top: 16px;
+}
+
+/* =========================
+   CARDS
+========================= */
+
+.grid {
+    display: grid;
+    grid-template-columns: 1.45fr 1fr;
+    gap: 20px;
+}
+
+.card {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 18px;
+    padding: 22px;
+    box-shadow: var(--shadow);
+}
+
+.card-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 18px;
+}
+
+.card-header h2 {
+    font-size: 17px;
+}
+
+.link-btn {
+    color: var(--primary);
+    background: none;
+    font-weight: 700;
+    font-size: 13px;
+}
+
+/* =========================
+   TASKS
+========================= */
+
+.task-list {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+
+.task {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 13px;
+    border: 1px solid var(--border);
+    border-radius: 13px;
+    transition: .2s;
+}
+
+.task:hover {
+    transform: translateY(-1px);
+    box-shadow: var(--shadow);
+}
+
+.checkbox {
+    width: 21px;
+    height: 21px;
+    border-radius: 7px;
+    border: 2px solid #b8bac6;
+    flex-shrink: 0;
+    display: grid;
+    place-items: center;
+    cursor: pointer;
+    color: white;
+    font-size: 12px;
+}
+
+.task.completed .checkbox {
+    background: var(--success);
+    border-color: var(--success);
+}
+
+.task.completed .task-name {
+    text-decoration: line-through;
+    color: var(--muted);
+}
+
+.task-info {
+    flex: 1;
+}
+
+.task-name {
+    font-weight: 600;
+    font-size: 14px;
+}
+
+.task-meta {
+    color: var(--muted);
+    font-size: 11px;
+    margin-top: 4px;
+}
+
+.delete-task {
+    background: transparent;
+    color: var(--muted);
+    opacity: 0;
+    font-size: 17px;
+}
+
+.task:hover .delete-task {
+    opacity: 1;
+}
+
+.empty {
+    color: var(--muted);
+    text-align: center;
+    padding: 30px 10px;
+    font-size: 14px;
+}
+
+/* =========================
+   TIMER
+========================= */
+
+.timer {
+    text-align: center;
+}
+
+.timer-circle {
+    width: 210px;
+    height: 210px;
+    border-radius: 50%;
+    margin: 10px auto 20px;
+    display: grid;
+    place-items: center;
+    background: conic-gradient(
+        var(--primary) 0deg,
+        var(--border) 0deg
+    );
+    position: relative;
+    transition: background .3s;
+}
+
+.timer-circle::after {
+    content: "";
+    position: absolute;
+    width: 184px;
+    height: 184px;
+    background: var(--card);
+    border-radius: 50%;
+}
+
+.timer-time {
+    z-index: 1;
+    font-size: 40px;
+    font-weight: 800;
+    letter-spacing: -1px;
+}
+
+.timer-mode {
+    color: var(--muted);
+    font-size: 13px;
+    margin-bottom: 18px;
+}
+
+.timer-controls {
+    display: flex;
+    justify-content: center;
+    gap: 8px;
+    flex-wrap: wrap;
+}
+
+.primary-btn {
+    background: var(--primary);
+    color: white;
+    padding: 11px 20px;
+    border-radius: 11px;
+    font-weight: 700;
+    transition: .2s;
+}
+
+.primary-btn:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 8px 20px rgba(108,99,255,.25);
+}
+
+.secondary-btn {
+    background: var(--bg);
+    color: var(--text);
+    padding: 11px 16px;
+    border-radius: 11px;
+    font-weight: 600;
+    transition: .2s;
+}
+
+.secondary-btn:hover {
+    transform: translateY(-2px);
+}
+
+/* =========================
+   TIMER SETTINGS
+========================= */
+
+.timer-settings {
+    margin: 20px auto 0;
+    max-width: 500px;
+}
+
+.timer-settings-title {
+    font-size: 13px;
+    color: var(--muted);
+    font-weight: 700;
+    margin-bottom: 10px;
+}
+
+.presets {
+    display: flex;
+    justify-content: center;
+    gap: 7px;
+    flex-wrap: wrap;
+    margin-bottom: 15px;
+}
+
+.preset {
+    padding: 8px 12px;
+    border-radius: 9px;
+    background: var(--bg);
+    color: var(--text);
+    border: 1px solid var(--border);
+    font-size: 12px;
+    font-weight: 600;
+    transition: .2s;
+}
+
+.preset:hover,
+.preset.selected {
+    background: var(--primary-light);
+    color: var(--primary);
+    border-color: var(--primary);
+}
+
+.custom-time {
+    display: flex;
+    justify-content: center;
+    gap: 8px;
+    align-items: center;
+}
+
+.custom-time input {
+    width: 100px;
+    text-align: center;
+}
+
+/* =========================
+   FORMS
+========================= */
+
+.add-task {
+    display: flex;
+    gap: 10px;
+    margin-bottom: 18px;
+}
+
+.input {
+    width: 100%;
+    padding: 12px 14px;
+    border: 1px solid var(--border);
+    border-radius: 11px;
+    background: var(--bg);
+    color: var(--text);
+    outline: none;
+}
+
+.input:focus {
+    border-color: var(--primary);
+}
+
+/* =========================
+   NOTES
+========================= */
+
+.notes-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 16px;
+}
+
+.note {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 16px;
+    padding: 18px;
+    min-height: 150px;
+    box-shadow: var(--shadow);
+    position: relative;
+}
+
+.note h3 {
+    font-size: 15px;
+    margin-bottom: 10px;
+    padding-right: 25px;
+}
+
+.note p {
+    color: var(--muted);
+    font-size: 13px;
+    line-height: 1.6;
+    white-space: pre-wrap;
+}
+
+.note-delete {
+    position: absolute;
+    right: 13px;
+    top: 13px;
+    background: transparent;
+    color: var(--muted);
+    font-size: 18px;
+}
+
+/* =========================
+   PROGRESS
+========================= */
+
+.progress-box {
+    margin-top: 15px;
+}
+
+.progress-label {
+    display: flex;
+    justify-content: space-between;
+    color: var(--muted);
+    font-size: 12px;
+    margin-bottom: 7px;
+}
+
+.progress-bar {
+    height: 8px;
+    background: var(--border);
+    border-radius: 99px;
+    overflow: hidden;
+}
+
+.progress-fill {
+    height: 100%;
+    background: var(--primary);
+    border-radius: inherit;
+    width: 0%;
+    transition: .4s;
+}
+
+/* =========================
+   MODAL
+========================= */
+
+.modal-bg {
+    position: fixed;
+    inset: 0;
+    background: rgba(0,0,0,.45);
+    display: none;
+    place-items: center;
+    z-index: 100;
+    padding: 20px;
+}
+
+.modal-bg.show {
+    display: grid;
+}
+
+.modal {
+    background: var(--card);
+    width: min(450px, 100%);
+    border-radius: 20px;
+    padding: 25px;
+    box-shadow: 0 20px 70px rgba(0,0,0,.2);
+}
+
+.modal h2 {
+    margin-bottom: 18px;
+}
+
+.modal textarea {
+    min-height: 130px;
+    resize: vertical;
+    margin: 10px 0 15px;
+}
+
+.modal-actions {
+    display: flex;
+    justify-content: flex-end;
+    gap: 8px;
+}
+
+/* =========================
+   TOAST
+========================= */
+
+.toast {
+    position: fixed;
+    right: 25px;
+    bottom: 25px;
+    background: var(--text);
+    color: var(--card);
+    padding: 13px 17px;
+    border-radius: 12px;
+    opacity: 0;
+    transform: translateY(15px);
+    pointer-events: none;
+    transition: .3s;
+    z-index: 200;
+    font-size: 13px;
+}
+
+.toast.show {
+    opacity: 1;
+    transform: translateY(0);
+}
+
+/* =========================
+   MOBILE
+========================= */
+
+@media(max-width: 900px) {
+
+    .sidebar {
+        transform: translateX(-100%);
+        transition: .25s;
+    }
+
+    .sidebar.open {
+        transform: translateX(0);
+    }
+
+    .main {
+        margin-left: 0;
+        width: 100%;
+        padding: 20px;
+    }
+
+    .mobile-menu {
+        display: inline-block;
+        margin-right: 8px;
+    }
+
+    .stats {
+        grid-template-columns: 1fr;
+    }
+
+    .grid {
+        grid-template-columns: 1fr;
+    }
+
+    .notes-grid {
+        grid-template-columns: 1fr;
+    }
+}
+
+@media(max-width: 520px) {
+
+    .main {
+        padding: 15px;
+    }
+
+    .greeting h1 {
+        font-size: 22px;
+    }
+
+    .add-task {
+        flex-direction: column;
+    }
+
+    .timer-circle {
+        width: 180px;
+        height: 180px;
+    }
+
+    .timer-circle::after {
+        width: 158px;
+        height: 158px;
+    }
+
+    .timer-time {
+        font-size: 34px;
+    }
+
+    .custom-time {
+        flex-wrap: wrap;
+    }
+
+    .custom-time input {
+        width: 120px;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<div class="app">
+
+<!-- =========================
+     SIDEBAR
+========================= -->
+
+<aside class="sidebar" id="sidebar">
+
+    <div class="logo">
+        <div class="logo-icon">✦</div>
+        StudyFlow
+    </div>
+
+    <nav class="nav">
+
+        <button
+            class="active"
+            onclick="showPage('dashboard', this)"
+        >
+            ⌂ &nbsp; Dashboard
+        </button>
+
+        <button onclick="showPage('tasks', this)">
+            ✓ &nbsp; Tasks
+        </button>
+
+        <button onclick="showPage('focus', this)">
+            ◷ &nbsp; Focus
+        </button>
+
+        <button onclick="showPage('notes', this)">
+            ▤ &nbsp; Notes
+        </button>
+
+    </nav>
+
+    <div class="sidebar-bottom">
+
+        <button onclick="toggleTheme()">
+            ☾ &nbsp; Toggle theme
+        </button>
+
+    </div>
+
+</aside>
+
+
+<!-- =========================
+     MAIN
+========================= -->
+
+<main class="main">
+
+<header class="topbar">
+
+    <div class="greeting">
+
+        <button
+            class="icon-btn mobile-menu"
+            onclick="toggleSidebar()"
+        >
+            ☰
+        </button>
+
+        <h1 id="greeting">
+            Good morning 👋
+        </h1>
+
+        <p id="dateText"></p>
+
+    </div>
+
+    <div class="topbar-right">
+
+        <button
+            class="icon-btn"
+            onclick="toggleTheme()"
+            title="Toggle theme"
+        >
+            ☀
+        </button>
+
+    </div>
+
+</header>
+
+
+<!-- =========================
+     DASHBOARD
+========================= -->
+
+<section class="page active" id="dashboard">
+
+    <div class="stats">
+
+        <div class="stat-card">
+
+            <div class="stat-top">
+                <span>Total Tasks</span>
+                <div class="stat-icon">✓</div>
+            </div>
+
+            <div class="stat-value" id="totalTasks">
+                0
+            </div>
+
+        </div>
+
+
+        <div class="stat-card">
+
+            <div class="stat-top">
+                <span>Completed</span>
+                <div class="stat-icon">★</div>
+            </div>
+
+            <div class="stat-value" id="completedTasks">
+                0
+            </div>
+
+        </div>
+
+
+        <div class="stat-card">
+
+            <div class="stat-top">
+                <span>Focus Sessions</span>
+                <div class="stat-icon">◷</div>
+            </div>
+
+            <div class="stat-value" id="focusSessions">
+                0
+            </div>
+
+        </div>
+
+    </div>
+
+
+    <div class="grid">
+
+        <!-- TASK CARD -->
+
+        <div class="card">
+
+            <div class="card-header">
+
+                <h2>Today's Tasks</h2>
+
+                <button
+                    class="link-btn"
+                    onclick="showPage('tasks')"
+                >
+                    View all
+                </button>
+
+            </div>
+
+            <div
+                id="dashboardTasks"
+                class="task-list"
+            ></div>
+
+        </div>
+
+
+        <!-- TIMER CARD -->
+
+        <div class="card">
+
+            <div class="card-header">
+
+                <h2>Focus Timer</h2>
+
+                <button
+                    class="link-btn"
+                    onclick="showPage('focus')"
+                >
+                    Open
+                </button>
+
+            </div>
+
+            <div class="timer">
+
+                <div
+                    class="timer-circle"
+                    id="timerCircle"
+                >
+                    <div
+                        class="timer-time"
+                        id="timer"
+                    >
+                        25:00
+                    </div>
+                </div>
+
+                <div
+                    class="timer-mode"
+                    id="timerMode"
+                >
+                    Ready to focus
+                </div>
+
+                <div class="timer-controls">
+
+                    <button
+                        class="primary-btn"
+                        id="startBtn"
+                        onclick="startTimer()"
+                    >
+                        Start
+                    </button>
+
+                    <button
+                        class="secondary-btn"
+                        onclick="resetTimer()"
+                    >
+                        Reset
+                    </button>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </div>
+
+
+    <!-- PROGRESS -->
+
+    <div
+        class="card"
+        style="margin-top:20px"
+    >
+
+        <div class="card-header">
+            <h2>Today's Progress</h2>
+        </div>
+
+        <div class="progress-box">
+
+            <div class="progress-label">
+
+                <span>
+                    Tasks completed
+                </span>
+
+                <span id="progressText">
+                    0%
+                </span>
+
+            </div>
+
+            <div class="progress-bar">
+
+                <div
+                    class="progress-fill"
+                    id="progressFill"
+                ></div>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</section>
+
+
+<!-- =========================
+     TASKS PAGE
+========================= -->
+
+<section class="page" id="tasks">
+
+    <div class="card">
+
+        <div class="card-header">
+            <h2>My Tasks</h2>
+        </div>
+
+        <div class="add-task">
+
+            <input
+                id="taskInput"
+                class="input"
+                placeholder="What do you need to do?"
+                onkeydown="if(event.key==='Enter') addTask()"
+            >
+
+            <button
+                class="primary-btn"
+                onclick="addTask()"
+            >
+                + Add Task
+            </button>
+
+        </div>
+
+        <div
+            id="allTasks"
+            class="task-list"
+        ></div>
+
+    </div>
+
+</section>
+
+
+<!-- =========================
+     FOCUS PAGE
+========================= -->
+
+<section class="page" id="focus">
+
+    <div class="card timer">
+
+        <div class="card-header">
+
+            <h2>Focus Timer</h2>
+
+        </div>
+
+
+        <div
+            class="timer-circle"
+            id="focusCircle"
+        >
+
+            <div
+                class="timer-time"
+                id="focusTimer"
+            >
+                25:00
+            </div>
+
+        </div>
+
+
+        <div
+            class="timer-mode"
+            id="focusTimerMode"
+        >
+            Ready to focus
+        </div>
+
+
+        <div class="timer-controls">
+
+            <button
+                class="primary-btn"
+                id="focusStartBtn"
+                onclick="startTimer()"
+            >
+                Start Focus
+            </button>
+
+            <button
+                class="secondary-btn"
+                onclick="resetTimer()"
+            >
+                Reset
+            </button>
+
+        </div>
+
+
+        <!-- TIME SETTINGS -->
+
+        <div class="timer-settings">
+
+            <div class="timer-settings-title">
+                Choose your focus duration
+            </div>
+
+
+            <div class="presets">
+
+                <button
+                    class="preset"
+                    data-minutes="5"
+                    onclick="setDuration(5)"
+                >
+                    5 min
+                </button>
+
+                <button
+                    class="preset"
+                    data-minutes="15"
+                    onclick="setDuration(15)"
+                >
+                    15 min
+                </button>
+
+                <button
+                    class="preset"
+                    data-minutes="25"
+                    onclick="setDuration(25)"
+                >
+                    25 min
+                </button>
+
+                <button
+                    class="preset"
+                    data-minutes="45"
+                    onclick="setDuration(45)"
+                >
+                    45 min
+                </button>
+
+                <button
+                    class="preset"
+                    data-minutes="60"
+                    onclick="setDuration(60)"
+                >
+                    60 min
+                </button>
+
+                <button
+                    class="preset"
+                    data-minutes="90"
+                    onclick="setDuration(90)"
+                >
+                    90 min
+                </button>
+
+            </div>
+
+
+            <div class="custom-time">
+
+                <input
+                    type="number"
+                    id="customMinutes"
+                    class="input"
+                    min="1"
+                    max="180"
+                    placeholder="Minutes"
+                    onkeydown="if(event.key==='Enter') applyCustomTime()"
+                >
+
+                <button
+                    class="primary-btn"
+                    onclick="applyCustomTime()"
+                >
+                    Set Time
+                </button>
+
+            </div>
+
+
+            <div
+                style="
+                    margin-top:10px;
+                    color:var(--muted);
+                    font-size:11px;
+                "
+            >
+                Choose any duration from 1 to 180 minutes.
+            </div>
+
+        </div>
+
+
+        <p
+            style="
+                margin-top:25px;
+                color:var(--muted);
+                font-size:13px;
+            "
+        >
+            Put your phone away, choose one task,
+            and focus until the timer ends.
+        </p>
+
+    </div>
+
+</section>
+
+
+<!-- =========================
+     NOTES
+========================= -->
+
+<section class="page" id="notes">
+
+    <div class="card">
+
+        <div class="card-header">
+
+            <h2>Quick Notes</h2>
+
+            <button
+                class="primary-btn"
+                onclick="openNoteModal()"
+            >
+                + New Note
+            </button>
+
+        </div>
+
+        <div
+            class="notes-grid"
+            id="notesGrid"
+        ></div>
+
+    </div>
+
+</section>
+
+</main>
+
+</div>
+
+
+<!-- =========================
+     NOTE MODAL
+========================= -->
+
+<div
+    class="modal-bg"
+    id="modal"
+>
+
+    <div class="modal">
+
+        <h2>Create a note</h2>
+
+        <input
+            class="input"
+            id="noteTitle"
+            placeholder="Note title"
+        >
+
+        <textarea
+            class="input"
+            id="noteContent"
+            placeholder="Write your note..."
+        ></textarea>
+
+        <div class="modal-actions">
+
+            <button
+                class="secondary-btn"
+                onclick="closeNoteModal()"
+            >
+                Cancel
+            </button>
+
+            <button
+                class="primary-btn"
+                onclick="saveNote()"
+            >
+                Save Note
+            </button>
+
+        </div>
+
+    </div>
+
+</div>
+
+
+<!-- TOAST -->
+
+<div
+    class="toast"
+    id="toast"
+></div>
+
+
+<script>
+
+/* =====================================================
+   DATA
+===================================================== */
+
+let tasks =
+    JSON.parse(
+        localStorage.getItem("studyflow_tasks")
+    ) || [];
+
+let notes =
+    JSON.parse(
+        localStorage.getItem("studyflow_notes")
+    ) || [];
+
+let sessions =
+    Number(
+        localStorage.getItem("studyflow_sessions")
+    ) || 0;
+
+
+/* =====================================================
+   TIMER DATA
+===================================================== */
+
+/*
+   User-selected duration.
+   Default = 25 minutes.
+*/
+
+let selectedMinutes =
+    Number(
+        localStorage.getItem(
+            "studyflow_timer_minutes"
+        )
+    ) || 25;
+
+
+/*
+   Remaining seconds.
+*/
+
+let timeLeft =
+    selectedMinutes * 60;
+
+
+/*
+   Total seconds for current session.
+*/
+
+let totalSeconds =
+    selectedMinutes * 60;
+
+
+/*
+   Timer interval.
+*/
+
+let timerInterval = null;
+
+
+/*
+   Whether timer is running.
+*/
+
+let timerRunning = false;
+
+
+/* =====================================================
+   SAVE DATA
+===================================================== */
+
+function saveData() {
+
+    localStorage.setItem(
+        "studyflow_tasks",
+        JSON.stringify(tasks)
+    );
+
+    localStorage.setItem(
+        "studyflow_notes",
+        JSON.stringify(notes)
+    );
+
+    localStorage.setItem(
+        "studyflow_sessions",
+        sessions
+    );
+
+    localStorage.setItem(
+        "studyflow_timer_minutes",
+        selectedMinutes
+    );
+}
+
+
+/* =====================================================
+   TOAST
+===================================================== */
+
+function showToast(message) {
+
+    const toast =
+        document.getElementById("toast");
+
+    toast.textContent = message;
+
+    toast.classList.add("show");
+
+    setTimeout(() => {
+
+        toast.classList.remove("show");
+
+    }, 2200);
+}
+
+
+/* =====================================================
+   DATE / GREETING
+===================================================== */
+
+function updateDate() {
+
+    const now = new Date();
+
+    const hour = now.getHours();
+
+    let greeting =
+        "Good morning 👋";
+
+    if (hour >= 12 && hour < 18) {
+
+        greeting =
+            "Good afternoon 👋";
+
+    }
+
+    if (hour >= 18) {
+
+        greeting =
+            "Good evening 👋";
+
+    }
+
+    document.getElementById(
+        "greeting"
+    ).textContent = greeting;
+
+    document.getElementById(
+        "dateText"
+    ).textContent =
+        now.toLocaleDateString(
+            undefined,
+            {
+                weekday: "long",
+                month: "long",
+                day: "numeric",
+                year: "numeric"
+            }
+        );
+}
+
+updateDate();
+
+
+/* =====================================================
+   NAVIGATION
+===================================================== */
+
+function showPage(page, button) {
+
+    document
+        .querySelectorAll(".page")
+        .forEach(p => {
+            p.classList.remove("active");
+        });
+
+    document
+        .getElementById(page)
+        .classList.add("active");
+
+
+    if (button) {
+
+        document
+            .querySelectorAll(".nav button")
+            .forEach(b => {
+                b.classList.remove("active");
+            });
+
+        button.classList.add("active");
+    }
+
+    document
+        .getElementById("sidebar")
+        .classList.remove("open");
+}
+
+
+function toggleSidebar() {
+
+    document
+        .getElementById("sidebar")
+        .classList.toggle("open");
+}
+
+
+/* =====================================================
+   THEME
+===================================================== */
+
+function toggleTheme() {
+
+    document.body.classList.toggle("dark");
+
+    localStorage.setItem(
+        "studyflow_theme",
+        document.body.classList.contains("dark")
+            ? "dark"
+            : "light"
+    );
+}
+
+
+if (
+    localStorage.getItem(
+        "studyflow_theme"
+    ) === "dark"
+) {
+
+    document.body.classList.add("dark");
+}
+
+
+/* =====================================================
+   TASKS
+===================================================== */
+
+function addTask() {
+
+    const input =
+        document.getElementById("taskInput");
+
+    const text =
+        input.value.trim();
+
+    if (!text) {
+
+        showToast(
+            "Please enter a task"
+        );
+
+        return;
+    }
+
+    tasks.unshift({
+
+        id: Date.now(),
+
+        text: text,
+
+        completed: false,
+
+        created:
+            new Date().toISOString()
+
+    });
+
+    input.value = "";
+
+    saveData();
+
+    renderTasks();
+
+    showToast(
+        "Task added ✓"
+    );
+}
+
+
+function toggleTask(id) {
+
+    const task =
+        tasks.find(
+            t => t.id === id
+        );
+
+    if (!task) return;
+
+    task.completed =
+        !task.completed;
+
+    saveData();
+
+    renderTasks();
+
+    if (task.completed) {
+
+        showToast(
+            "Great job! Task completed 🎉"
+        );
+
+    }
+}
+
+
+function deleteTask(id) {
+
+    tasks =
+        tasks.filter(
+            t => t.id !== id
+        );
+
+    saveData();
+
+    renderTasks();
+
+    showToast(
+        "Task deleted"
+    );
+}
+
+
+function taskHTML(task) {
+
+    return `
+        <div class="task ${task.completed ? "completed" : ""}">
+
+            <div
+                class="checkbox"
+                onclick="toggleTask(${task.id})"
+            >
+                ${task.completed ? "✓" : ""}
+            </div>
+
+            <div class="task-info">
+
+                <div class="task-name">
+                    ${escapeHTML(task.text)}
+                </div>
+
+                <div class="task-meta">
+                    ${new Date(task.created).toLocaleDateString()}
+                </div>
+
+            </div>
+
+            <button
+                class="delete-task"
+                onclick="deleteTask(${task.id})"
+            >
+                ×
+            </button>
+
+        </div>
+    `;
+}
+
+
+function renderTasks() {
+
+    const all =
+        document.getElementById(
+            "allTasks"
+        );
+
+    const dashboard =
+        document.getElementById(
+            "dashboardTasks"
+        );
+
+
+    if (tasks.length === 0) {
+
+        all.innerHTML = `
+            <div class="empty">
+                No tasks yet.
+                Add your first task above.
+            </div>
+        `;
+
+        dashboard.innerHTML = `
+            <div class="empty">
+                You're all caught up! 🎉
+            </div>
+        `;
+
+    } else {
+
+        all.innerHTML =
+            tasks.map(taskHTML).join("");
+
+        dashboard.innerHTML =
+            tasks
+                .slice(0, 5)
+                .map(taskHTML)
+                .join("");
+    }
+
+    updateStats();
+}
+
+
+/* =====================================================
+   STATS
+===================================================== */
+
+function updateStats() {
+
+    const total =
+        tasks.length;
+
+    const completed =
+        tasks.filter(
+            t => t.completed
+        ).length;
+
+    const percentage =
+        total === 0
+            ? 0
+            : Math.round(
+                (completed / total) * 100
+            );
+
+
+    document.getElementById(
+        "totalTasks"
+    ).textContent = total;
+
+    document.getElementById(
+        "completedTasks"
+    ).textContent = completed;
+
+    document.getElementById(
+        "focusSessions"
+    ).textContent = sessions;
+
+    document.getElementById(
+        "progressText"
+    ).textContent =
+        percentage + "%";
+
+    document.getElementById(
+        "progressFill"
+    ).style.width =
+        percentage + "%";
+}
+
+
+/* =====================================================
+   TIMER — SET DURATION
+===================================================== */
+
+function setDuration(minutes) {
+
+    minutes =
+        Number(minutes);
+
+
+    /*
+       Protect against invalid values.
+    */
+
+    if (
+        !Number.isFinite(minutes) ||
+        minutes < 1 ||
+        minutes > 180
+    ) {
+
+        showToast(
+            "Choose between 1 and 180 minutes"
+        );
+
+        return;
+    }
+
+
+    /*
+       Stop current timer.
+    */
+
+    clearInterval(timerInterval);
+
+    timerRunning = false;
+
+
+    /*
+       Save new duration.
+    */
+
+    selectedMinutes =
+        minutes;
+
+    totalSeconds =
+        selectedMinutes * 60;
+
+    timeLeft =
+        totalSeconds;
+
+
+    localStorage.setItem(
+        "studyflow_timer_minutes",
+        selectedMinutes
+    );
+
+
+    /*
+       Reset buttons.
+    */
+
+    document.getElementById(
+        "startBtn"
+    ).textContent = "Start";
+
+    document.getElementById(
+        "focusStartBtn"
+    ).textContent =
+        "Start Focus";
+
+
+    /*
+       Update preset selection.
+    */
+
+    document
+        .querySelectorAll(".preset")
+        .forEach(button => {
+
+            button.classList.toggle(
+                "selected",
+                Number(
+                    button.dataset.minutes
+                ) === selectedMinutes
+            );
+
+        });
+
+
+    /*
+       Clear custom input.
+    */
+
+    document.getElementById(
+        "customMinutes"
+    ).value = "";
+
+
+    updateTimerDisplay();
+
+    updateTimerMode();
+
+    saveData();
+
+    showToast(
+        `${minutes} minute timer selected ⏱️`
+    );
+}
+
+
+/* =====================================================
+   CUSTOM TIME
+===================================================== */
+
+function applyCustomTime() {
+
+    const input =
+        document.getElementById(
+            "customMinutes"
+        );
+
+    const minutes =
+        Number(input.value);
+
+
+    if (
+        !Number.isFinite(minutes) ||
+        minutes < 1 ||
+        minutes > 180
+    ) {
+
+        showToast(
+            "Enter a time between 1 and 180 minutes"
+        );
+
+        return;
+    }
+
+
+    setDuration(
+        Math.floor(minutes)
+    );
+}
+
+
+/* =====================================================
+   TIMER DISPLAY
+===================================================== */
+
+function updateTimerDisplay() {
+
+    const minutes =
+        Math.floor(
+            timeLeft / 60
+        )
+        .toString()
+        .padStart(2, "0");
+
+
+    const seconds =
+        (timeLeft % 60)
+        .toString()
+        .padStart(2, "0");
+
+
+    const display =
+        `${minutes}:${seconds}`;
+
+
+    document.getElementById(
+        "timer"
+    ).textContent =
+        display;
+
+    document.getElementById(
+        "focusTimer"
+    ).textContent =
+        display;
+
+
+    /*
+       Circular progress.
+    */
+
+    const elapsed =
+        totalSeconds - timeLeft;
+
+
+    const progress =
+        totalSeconds === 0
+            ? 0
+            : (
+                elapsed /
+                totalSeconds
+            ) * 360;
+
+
+    document.getElementById(
+        "timerCircle"
+    ).style.background =
+        `conic-gradient(
+            var(--primary) ${progress}deg,
+            var(--border) ${progress}deg
+        )`;
+
+
+    document.getElementById(
+        "focusCircle"
+    ).style.background =
+        `conic-gradient(
+            var(--primary) ${progress}deg,
+            var(--border) ${progress}deg
+        )`;
+}
+
+
+/* =====================================================
+   TIMER MODE TEXT
+===================================================== */
+
+function updateTimerMode() {
+
+    const text =
+        `${selectedMinutes} minute focus session`;
+
+
+    document.getElementById(
+        "timerMode"
+    ).textContent =
+        timerRunning
+            ? "Focus in progress 🔥"
+            : text;
+
+
+    document.getElementById(
+        "focusTimerMode"
+    ).textContent =
+        timerRunning
+            ? "Focus in progress 🔥"
+            : text;
+}
+
+
+/* =====================================================
+   START / PAUSE TIMER
+===================================================== */
+
+function startTimer() {
+
+    /*
+       If timer is already running,
+       pause it.
+    */
+
+    if (timerRunning) {
+
+        clearInterval(
+            timerInterval
+        );
+
+        timerRunning = false;
+
+
+        document.getElementById(
+            "startBtn"
+        ).textContent =
+            "Resume";
+
+
+        document.getElementById(
+            "focusStartBtn"
+        ).textContent =
+            "Resume";
+
+
+        updateTimerMode();
+
+        showToast(
+            "Timer paused"
+        );
+
+        return;
+    }
+
+
+    /*
+       If timer reached zero,
+       start a fresh session.
+    */
+
+    if (timeLeft <= 0) {
+
+        timeLeft =
+            selectedMinutes * 60;
+
+        totalSeconds =
+            selectedMinutes * 60;
+    }
+
+
+    timerRunning = true;
+
+
+    document.getElementById(
+        "startBtn"
+    ).textContent =
+        "Pause";
+
+
+    document.getElementById(
+        "focusStartBtn"
+    ).textContent =
+        "Pause";
+
+
+    updateTimerMode();
+
+
+    timerInterval =
+        setInterval(() => {
+
+            timeLeft--;
+
+            updateTimerDisplay();
+
+
+            /*
+               Timer finished.
+            */
+
+            if (timeLeft <= 0) {
+
+                clearInterval(
+                    timerInterval
+                );
+
+                timerRunning = false;
+
+
+                /*
+                   Count completed
+                   focus session.
+                */
+
+                sessions++;
+
+
+                saveData();
+
+                updateStats();
+
+
+                /*
+                   Reset timer to
+                   selected duration.
+                */
+
+                timeLeft =
+                    selectedMinutes * 60;
+
+                totalSeconds =
+                    selectedMinutes * 60;
+
+
+                document.getElementById(
+                    "startBtn"
+                ).textContent =
+                    "Start";
+
+
+                document.getElementById(
+                    "focusStartBtn"
+                ).textContent =
+                    "Start Focus";
+
+
+                updateTimerDisplay();
+
+                updateTimerMode();
+
+
+                showToast(
+                    "Focus session complete! 🎉"
+                );
+
+
+                /*
+                   Browser notification
+                   when permission exists.
+                */
+
+                if (
+                    "Notification" in window &&
+                    Notification.permission === "granted"
+                ) {
+
+                    new Notification(
+                        "StudyFlow",
+                        {
+                            body:
+                                "Your focus session is complete! 🎉"
+                        }
+                    );
+
+                }
+            }
+
+        }, 1000);
+}
+
+
+/* =====================================================
+   RESET TIMER
+===================================================== */
+
+function resetTimer() {
+
+    clearInterval(
+        timerInterval
+    );
+
+    timerRunning = false;
+
+
+    totalSeconds =
+        selectedMinutes * 60;
+
+    timeLeft =
+        totalSeconds;
+
+
+    document.getElementById(
+        "startBtn"
+    ).textContent =
+        "Start";
+
+
+    document.getElementById(
+        "focusStartBtn"
+    ).textContent =
+        "Start Focus";
+
+
+    updateTimerDisplay();
+
+    updateTimerMode();
+
+    showToast(
+        "Timer reset"
+    );
+}
+
+
+/* =====================================================
+   NOTIFICATION PERMISSION
+===================================================== */
+
+function requestNotificationPermission() {
+
+    if (
+        "Notification" in window &&
+        Notification.permission === "default"
+    ) {
+
+        Notification.requestPermission();
+
+    }
+}
+
+
+/* =====================================================
+   NOTES
+===================================================== */
+
+function openNoteModal() {
+
+    document
+        .getElementById("modal")
+        .classList.add("show");
+
+    document
+        .getElementById("noteTitle")
+        .focus();
+}
+
+
+function closeNoteModal() {
+
+    document
+        .getElementById("modal")
+        .classList.remove("show");
+
+    document
+        .getElementById("noteTitle")
+        .value = "";
+
+    document
+        .getElementById("noteContent")
+        .value = "";
+}
+
+
+function saveNote() {
+
+    const title =
+        document
+            .getElementById("noteTitle")
+            .value
+            .trim();
+
+
+    const content =
+        document
+            .getElementById("noteContent")
+            .value
+            .trim();
+
+
+    if (!title || !content) {
+
+        showToast(
+            "Please complete the note"
+        );
+
+        return;
+    }
+
+
+    notes.unshift({
+
+        id: Date.now(),
+
+        title: title,
+
+        content: content
+
+    });
+
+
+    saveData();
+
+    renderNotes();
+
+    closeNoteModal();
+
+    showToast(
+        "Note saved ✓"
+    );
+}
+
+
+function deleteNote(id) {
+
+    notes =
+        notes.filter(
+            n => n.id !== id
+        );
+
+    saveData();
+
+    renderNotes();
+
+    showToast(
+        "Note deleted"
+    );
+}
+
+
+function renderNotes() {
+
+    const grid =
+        document.getElementById(
+            "notesGrid"
+        );
+
+
+    if (notes.length === 0) {
+
+        grid.innerHTML = `
+            <div
+                class="empty"
+                style="grid-column:1/-1"
+            >
+                No notes yet.
+                Create one to get started.
+            </div>
+        `;
+
+        return;
+    }
+
+
+    grid.innerHTML =
+        notes.map(note => `
+
+            <div class="note">
+
+                <button
+                    class="note-delete"
+                    onclick="deleteNote(${note.id})"
+                >
+                    ×
+                </button>
+
+                <h3>
+                    ${escapeHTML(note.title)}
+                </h3>
+
+                <p>
+                    ${escapeHTML(note.content)}
+                </p>
+
+            </div>
+
+        `).join("");
+}
+
+
+/* =====================================================
+   SECURITY
+===================================================== */
+
+function escapeHTML(text) {
+
+    return text
+        .replaceAll("&", "&amp;")
+        .replaceAll("<", "&lt;")
+        .replaceAll(">", "&gt;")
+        .replaceAll('"', "&quot;")
+        .replaceAll("'", "&#039;");
+}
+
+
+/* =====================================================
+   INITIALIZE TIMER
+===================================================== */
+
+function initializeTimer() {
+
+    /*
+       Make sure stored value is valid.
+    */
+
+    if (
+        selectedMinutes < 1 ||
+        selectedMinutes > 180
+    ) {
+
+        selectedMinutes = 25;
+
+    }
+
+
+    totalSeconds =
+        selectedMinutes * 60;
+
+    timeLeft =
+        totalSeconds;
+
+
+    /*
+       Highlight selected preset.
+    */
+
+    document
+        .querySelectorAll(".preset")
+        .forEach(button => {
+
+            button.classList.toggle(
+                "selected",
+                Number(
+                    button.dataset.minutes
+                ) === selectedMinutes
+            );
+
+        });
+
+
+    updateTimerDisplay();
+
+    updateTimerMode();
+}
+
+
+/* =====================================================
+   INITIAL LOAD
+===================================================== */
+
+renderTasks();
+
+renderNotes();
+
+initializeTimer();
+
+updateStats();
+
+
+/*
+   Ask for notification permission
+   when user interacts with timer.
+*/
+
+document
+    .getElementById("startBtn")
+    .addEventListener(
+        "click",
+        requestNotificationPermission,
+        { once: true }
+    );
+
+</script>
+
+</body>
+</html>
